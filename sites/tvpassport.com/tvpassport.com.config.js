@@ -40,7 +40,7 @@ module.exports = {
 
       programs.push({
         title,
-        subtitle,
+        subTitle: subtitle,
         description: parseDescription($item),
         image: parseImage($item),
         category: parseCategory($item),
