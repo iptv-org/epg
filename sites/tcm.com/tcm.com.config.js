@@ -91,9 +91,10 @@ module.exports = {
           present: 'yes',
           quality: item.quality === 'HD' ? 'HDTV' : 'SDTV',
         },
-        // To my knowledge, TCM always has closed captions.
-        // Unfortunately I have no idea how to properly specify NA CC here
-        // subtitles: [{ type: 'eia608', language: 'English' }],
+        // To my knowledge, TCM always has closed captions. I have no idea how
+        // to "properly" describe embedded ATSC style CC so I'm just using the
+        // below.
+        subtitles: [{ type: 'closedcaptions', language: 'English' }],
       }
 
       if (item.titleId) {
