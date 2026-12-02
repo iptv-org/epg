@@ -36,13 +36,12 @@ export class Worker {
   lastUpdated?: string
 
   constructor(data: WorkerData) {
-    this.host = data.host
-
+    this.host = data.host.trim()
     this.update(data)
   }
 
   update(data: Partial<WorkerData>): this {
-    if (data.host) this.host = data.host
+    if (data.host) this.host = data.host.trim()
     if (data.channelsPath) this.channelsPath = data.channelsPath
     if (data.guideXmlPath) this.guideXmlPath = data.guideXmlPath
     if (data.guideGzipPath) this.guideGzipPath = data.guideGzipPath
@@ -84,84 +83,88 @@ export class Worker {
   }
 
   getBaseUrl(): string {
-    return `https://${this.host}`
+    const raw = /^[a-z][a-z\d+\-.]*:\/\//i.test(this.host)
+      ? this.host
+      : `https://${this.host}`
+
+    const parsed = new URL(raw)
+    if (parsed.protocol !== 'http:' && parsed.protocol !== 'https:') {
+      throw new Error(`Invalid protocol "${parsed.protocol}" for worker host "${this.host}"`)
+    }
+
+    return parsed.href.endsWith('/') ? parsed.href : `${parsed.href}/`
+  }
+
+  private resolveUrl(path: string): string {
+    return new URL(path.replace(/^\/+/, ''), this.getBaseUrl()).href
   }
 
   getConfigUrl(): string {
-    const url = new URL('worker.json', this.getBaseUrl())
-
-    return url.href
+    return this.resolveUrl('worker.json')
   }
 
   getChannelsUrl(): string {
     if (!this.channelsPath) return ''
-
-    const url = new URL(this.channelsPath, this.getBaseUrl())
-
-    return url.href
+    return this.resolveUrl(this.channelsPath)
   }
 
   getGuideXmlUrl(): string {
     if (!this.guideXmlPath) return ''
-
-    const url = new URL(this.guideXmlPath, this.getBaseUrl())
-
-    return url.href
+    return this.resolveUrl(this.guideXmlPath)
   }
 
   getGuideGzipUrl(): string {
     if (!this.guideGzipPath) return ''
-
-    const url = new URL(this.guideGzipPath, this.getBaseUrl())
-
-    return url.href
+    return this.resolveUrl(this.guideGzipPath)
   }
 
   getGuideJsonUrl(): string {
     if (!this.guideJsonPath) return ''
-
-    const url = new URL(this.guideJsonPath, this.getBaseUrl())
-
-    return url.href
+    return this.resolveUrl(this.guideJsonPath)
   }
 
   getStatusEmoji(): string {
     if (!this.status) return '⚪'
     if (this.status === 'OK') return '🟢'
-
     return '🔴'
   }
 
   getChannelsCount(): number {
     if (!this.channels) return 0
-
     return this.channels.count()
   }
 
   getLastUpdated(): string {
     if (!this.lastUpdated) return '-'
-
     const now = dayjs.utc(process.env.CURR_DATE || new Date().toISOString())
-
     return dayjs.utc(this.lastUpdated).from(now)
   }
 
   getGuideSources(): WorkerGuideSource[] {
-    const sources = []
+    const sources: WorkerGuideSource[] = []
 
     if (this.guideXmlPath) {
-      const url = new URL(this.guideXmlPath, this.getBaseUrl())
-      sources.push({ host: this.host, url: url.href, format: 'XML' })
+      sources.push({
+        host: this.host,
+        url: this.getGuideXmlUrl(),
+        format: 'XML'
+      })
     }
 
     if (this.guideGzipPath) {
-      const url = new URL(this.guideGzipPath, this.getBaseUrl())
-      sources.push({ host: this.host, url: url.href, format: 'GZIP' })
+      sources.push({
+        host: this.host,
+        url: this.getGuideGzipUrl(),
+        format: 'GZIP'
+      })
     }
 
     if (this.guideJsonPath) {
-      const url = new URL(this.guideJsonPath, this.getBaseUrl())
-      sources.push({ host: this.host, url: url.href, format: 'JSON' })
+      sources.push({
+        host: this.host,
+        url: this.getGuideJsonUrl(),
+        format: 'JSON'
+      })
     }
 
     return sources

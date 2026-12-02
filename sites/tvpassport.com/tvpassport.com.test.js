@@ -41,7 +41,7 @@ it('can parse response', () => {
     start: '2022-10-04T10:00:00.000Z',
     stop: '2022-10-04T10:30:00.000Z',
     title: 'Charlie Moore: No Offense',
-    subtitle: 'Under the Influencer',
+    subTitle: 'Under the Influencer',
     category: ['Sports', 'Outdoors'],
     image: 'https://cdn.tvpassport.com/image/show/960x540/69103.jpg',
     rating: {
@@ -67,7 +67,7 @@ it('can parse response', () => {
     start: '2022-10-04T11:00:00.000Z',
     stop: '2022-10-04T12:00:00.000Z',
     title: 'The Mark of Zorro',
-    subtitle: null,
+    subTitle: null,
     year: '1940'
   })
 })
