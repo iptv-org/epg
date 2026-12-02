@@ -70,7 +70,8 @@ module.exports = {
       const title = item.title.en_US?.full ?? item.title.full
       const programme = {
         // film
-        title: item.title.en_US?.full ?? item.title.full,
+        title: item.seasonName ?? title,
+        subTitle: item.seasonName ? title : undefined,
         description: item.summary?.short,
         date: item.releaseYear,
 
