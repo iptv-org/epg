@@ -7,11 +7,11 @@
   <tbody>
     <tr><td>worker-9dd4.onrender.com</td><td align="center">🔴</td><td align="right">0</td><td align="left">-</td><td>-</td></tr>
     <tr><td>raw.githubusercontent.com/StrangeDrVN/epg/public/output</td><td align="center">🔴</td><td align="right">0</td><td align="left">-</td><td>-</td></tr>
-    <tr><td>194.163.157.137:8080</td><td align="center">🔴</td><td align="right">0</td><td align="left">-</td><td>-</td></tr>
+    <tr><td>http://194.163.157.137:8080</td><td align="center">🟢</td><td align="right">2</td><td align="left">-</td><td><a href="http://194.163.157.137:8080/iptv/epg.xml">XML</a></td></tr>
     <tr><td>jtbsclassic.dpdns.org/epg/</td><td align="center">🔴</td><td align="right">0</td><td align="left">-</td><td>-</td></tr>
-    <tr><td>epg.kanya.io/us/</td><td align="center">🟢</td><td align="right">1401</td><td align="left">13 hours ago</td><td><a href="https://epg.kanya.io/us/guide.xml">XML</a> | <a href="https://epg.kanya.io/us/guide.xml.gz">GZIP</a></td></tr>
-    <tr><td>epg.kanya.io/ke/</td><td align="center">🟢</td><td align="right">157</td><td align="left">13 hours ago</td><td><a href="https://epg.kanya.io/ke/guide.xml">XML</a> | <a href="https://epg.kanya.io/ke/guide.xml.gz">GZIP</a></td></tr>
-    <tr><td>broadcastatlas.com</td><td align="center">🟢</td><td align="right">446</td><td align="left">an hour ago</td><td><a href="https://broadcastatlas.com/guide.xml">XML</a> | <a href="https://broadcastatlas.com/guide.xml.gz">GZIP</a></td></tr>
+    <tr><td>epg.kanya.io/us/</td><td align="center">🟢</td><td align="right">1401</td><td align="left">20 hours ago</td><td><a href="https://epg.kanya.io/us/guide.xml">XML</a> | <a href="https://epg.kanya.io/us/guide.xml.gz">GZIP</a></td></tr>
+    <tr><td>epg.kanya.io/ke/</td><td align="center">🟢</td><td align="right">157</td><td align="left">20 hours ago</td><td><a href="https://epg.kanya.io/ke/guide.xml">XML</a> | <a href="https://epg.kanya.io/ke/guide.xml.gz">GZIP</a></td></tr>
+    <tr><td>broadcastatlas.com</td><td align="center">🟢</td><td align="right">534</td><td align="left">40 minutes ago</td><td><a href="https://broadcastatlas.com/guide.xml">XML</a> | <a href="https://broadcastatlas.com/guide.xml.gz">GZIP</a></td></tr>
   </tbody>
 </table>
 
