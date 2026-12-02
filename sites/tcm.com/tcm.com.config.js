@@ -3,6 +3,8 @@ const utc = require('dayjs/plugin/utc')
 
 dayjs.extend(utc)
 
+const RUNTIME_RE = /(?:^(\d+)\shrs?\s*)?(?:(\d+)\smins?)?$/
+
 module.exports = {
   site: 'tcm.com',
   days: 1,
@@ -55,12 +57,22 @@ module.exports = {
     }
 
     for (const item of data) {
+      // this is a more accurate representation of the timeslot compared
+      // to scheduledDuration which, while already in seconds, only represents
+      // the film duration and does not include presenter foreword for instance.
+      let runtime = 0
+      const runtimeMatch = item.runtimeFormatted.match(RUNTIME_RE)
+      // hours
+      if (runtimeMatch?.[1]) runtime += Number(runtimeMatch[1]) * 60 * 60
+      // minutes
+      if (runtimeMatch?.[2]) runtime += Number(runtimeMatch[2]) * 60
+
+      const title = item.title.en_US?.full ?? item.title.full
       const programme = {
         // film
         title: item.title.en_US?.full ?? item.title.full,
         description: item.summary?.short,
         date: item.releaseYear,
-        length: { units: 'seconds', value: item.scheduledDuration },
 
         // broadcast
         start: dayjs.utc(item.scheduledTimestamp).toISOString(),
@@ -71,6 +83,7 @@ module.exports = {
           .utc(item.scheduledTimestamp)
           .add(Number(item.scheduledDuration), 's')
           .toISOString(),
+        length: { units: 'seconds', value: String(runtime || item.scheduledDuration) },
         categories: item.genres,
         rating: item.ratingCode,
         video: {
