@@ -1,4 +1,7 @@
 const dayjs = require('dayjs')
+const utc = require('dayjs/plugin/utc')
+
+dayjs.extend(utc)
 
 module.exports = {
   site: 'tcm.com',
@@ -60,8 +63,14 @@ module.exports = {
         length: { units: 'seconds', value: item.scheduledDuration },
 
         // broadcast
-        start: item.scheduledTimestamp,
-        stop: dayjs(item.scheduledTimestamp).add(Number(item.scheduledDuration), 's').toISOString(),
+        start: dayjs.utc(item.scheduledTimestamp).toISOString(),
+        // BUG: either this or `start` needs to be modified slightly; there can
+        // be minor overlap in some cases. probably has something to do with the
+        // runtime/duration discrepancy
+        stop: dayjs
+          .utc(item.scheduledTimestamp)
+          .add(Number(item.scheduledDuration), 's')
+          .toISOString(),
         categories: item.genres,
         rating: item.ratingCode,
         video: {
