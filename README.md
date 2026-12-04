@@ -202,8 +202,8 @@ docker run \
 -e CURL=true \
 -e PROXY="socks5://127.0.0.1:1234" \
 -e DAYS=14 \
--e TIMEOUT=5 \
--e DELAY=2 \
+-e TIMEOUT=5000 \
+-e DELAY=2000 \
 -e RUN_AT_STARTUP=true \
 ghcr.io/iptv-org/epg:master
 ```
