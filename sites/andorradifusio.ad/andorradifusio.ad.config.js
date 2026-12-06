@@ -1,63 +1,64 @@
-const cheerio = require('cheerio')
-const dayjs = require('dayjs')
-const utc = require('dayjs/plugin/utc')
-const timezone = require('dayjs/plugin/timezone')
-dayjs.extend(utc)
-dayjs.extend(timezone)
-
 module.exports = {
   site: 'andorradifusio.ad',
   days: 2,
-  url({ channel }) {
-    return `https://www.andorradifusio.ad/programacio/${channel.site_id}`
+  url() {
+    return 'https://www.rtva.ad/programacio'
   },
-  parser({ content, date }) {
-    const programs = []
-    const items = parseItems(content, date)
-    items.forEach(item => {
-      const prev = programs[programs.length - 1]
-      let start = parseStart(item, date)
-      if (prev) {
-        if (start < prev.start) {
-          start = start.add(1, 'd')
-          date = date.add(1, 'd')
-        }
-        prev.stop = start
-      }
-      const stop = start.add(1, 'h')
-      programs.push({
-        title: item.title,
-        start,
-        stop
-      })
-    })
+  parser({ content, channel, date }) {
+    const items = parseItems(content, channel, date)
 
-    return programs
+    return items.map(item => ({
+      title: item.title.trim(),
+      start: parseDateTime(item.start_date_time),
+      stop: parseDateTime(item.end_date_time)
+    }))
   }
 }
 
-function parseStart(item, date) {
-  const dateString = `${date.format('MM/DD/YYYY')} ${item.time}`
-
-  return dayjs.tz(dateString, 'MM/DD/YYYY HH:mm', 'Europe/Madrid').utc()
+function parseDateTime(value) {
+  return new Date(value.replace(' ', 'T').replace(' +0000 UTC', 'Z'))
 }
 
-function parseItems(content, date) {
-  const $ = cheerio.load(content)
-  const day = dayjs(date.valueOf()).locale('ca').format('DD MMMM').toLowerCase()
-  const column = $('.programacio-dia > h3 > .dia')
-    .filter((i, el) => $(el).text() === day.slice(0, 6) + '.')
-    .first()
-    .parent()
-    .parent()
-  const items = []
-  const titles = column.find('p').toArray()
-  column.find('h4').each((i, time) => {
-    items.push({
-      time: $(time).text(),
-      title: $(titles[i]).text()
-    })
-  })
+function parseLocalDate(value) {
+  const parts = new Intl.DateTimeFormat('en-CA', {
+    timeZone: 'Europe/Madrid',
+    year: 'numeric',
+    month: '2-digit',
+    day: '2-digit'
+  }).formatToParts(parseDateTime(value))
 
-  return items
+  const values = Object.fromEntries(parts.map(part => [part.type, part.value]))
+  return `${values.year}-${values.month}-${values.day}`
+}
+
+function parseItems(content, channel, date) {
+  const match = content.match(
+    /<script id="__NEXT_DATA__" type="application\/json">([\s\S]*?)<\/script>/
+  )
+  if (!match) return []
+
+  let nextData
+  try {
+    nextData = JSON.parse(match[1])
+  } catch {
+    return []
+  }
+
+  const components = nextData.props?.pageProps?.page?.body || []
+  const schedule = components.find(component => component.name === 'ShowScheduleRepresentation')
+  if (!schedule || !Array.isArray(schedule.body)) return []
+
+  const siteId = channel.site_id.toLowerCase()
+  const targetDate = date.format('YYYY-MM-DD')
+
+  return schedule.body
+    .filter(item => {
+      return (
+        item.content_shorttitle?.toLowerCase() === siteId &&
+        parseLocalDate(item.start_date_time) === targetDate
+      )
+    })
+    .sort((a, b) => {
+      return parseDateTime(a.start_date_time) - parseDateTime(b.start_date_time)
+    })
 }

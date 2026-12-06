@@ -1,6 +1,6 @@
 # andorradifusio.ad
 
-https://andorradifusio.ad/programacio/atv
+https://www.rtva.ad/programacio
 
 ### Download the guide
 

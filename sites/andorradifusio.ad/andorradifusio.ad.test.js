@@ -7,14 +7,14 @@ const customParseFormat = require('dayjs/plugin/customParseFormat')
 dayjs.extend(customParseFormat)
 dayjs.extend(utc)
 
-const date = dayjs.utc('2023-06-07', 'YYYY-MM-DD').startOf('d')
+const date = dayjs.utc('2026-12-07', 'YYYY-MM-DD').startOf('d')
 const channel = {
   site_id: 'atv',
   xmltv_id: 'AndorraTV.ad'
 }
 
 it('can generate valid url', () => {
-  expect(url({ channel })).toBe('https://www.andorradifusio.ad/programacio/atv')
+  expect(url({ channel })).toBe('https://www.rtva.ad/programacio')
 })
 
 it('can parse response', () => {
@@ -25,16 +25,18 @@ it('can parse response', () => {
     return p
   })
 
+  expect(results).toHaveLength(42)
+
   expect(results[0]).toMatchObject({
-    start: '2023-06-07T05:00:00.000Z',
-    stop: '2023-06-07T06:00:00.000Z',
-    title: 'Club Piolet'
+    start: '2026-12-06T23:40:00.000Z',
+    stop: '2026-12-07T01:05:00.000Z',
+    title: "El cafè de l'Avui serà un bon dia"
   })
 
-  expect(results[20]).toMatchObject({
-    start: '2023-06-07T23:00:00.000Z',
-    stop: '2023-06-08T00:00:00.000Z',
-    title: 'Àrea Andorra Difusió'
+  expect(results[13]).toMatchObject({
+    start: '2026-12-07T06:30:00.000Z',
+    stop: '2026-12-07T07:00:00.000Z',
+    title: 'Club Piolet'
   })
 })
 
