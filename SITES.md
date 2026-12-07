@@ -250,7 +250,7 @@
     <tr><td><a href="sites/www.magenta.tv">www.magenta.tv</a></td><td align="right">404</td><td align="center">🟢</td><td></td></tr>
     <tr><td><a href="sites/www.tv-tokyo.co.jp">www.tv-tokyo.co.jp</a></td><td align="right">2</td><td align="center">🟢</td><td></td></tr>
     <tr><td><a href="sites/www3.nhk.or.jp">www3.nhk.or.jp</a></td><td align="right">1</td><td align="center">🟢</td><td></td></tr>
-    <tr><td><a href="sites/x1co.com.br">x1co.com.br</a></td><td align="right">1</td><td align="center">🟢</td><td></td></tr>
+    <tr><td><a href="sites/x1co.com.br">x1co.com.br</a></td><td align="right">1</td><td align="center">🟢</td><td>https://github.com/iptv-org/epg/issues/3342</td></tr>
     <tr><td><a href="sites/xem.kplus.vn">xem.kplus.vn</a></td><td align="right">77</td><td align="center">🟢</td><td></td></tr>
     <tr><td><a href="sites/xumo.tv">xumo.tv</a></td><td align="right">415</td><td align="center">🟢</td><td></td></tr>
     <tr><td><a href="sites/yes.co.il">yes.co.il</a></td><td align="right">174</td><td align="center">🟢</td><td></td></tr>
