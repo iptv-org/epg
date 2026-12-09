@@ -60,7 +60,10 @@ module.exports = {
       'dazn/',
       'rsi/'
     ]
-    const promises = providers.map(p => axios.get(`https://www.superguidatv.it/canali/${p}`))
+    // a provider page that no longer exists must not break the others
+    const promises = providers.map(p =>
+      axios.get(`https://www.superguidatv.it/canali/${p}`).catch(() => ({ data: '' }))
+    )
 
     const channels = []
     await Promise.all(promises)
@@ -68,17 +71,20 @@ module.exports = {
         responses.forEach(r => {
           const $ = cheerio.load(r.data)
 
-          $('.sgtvchannellist_mainContainer .sgtvchannel_divCell a').each((i, link) => {
+          $('a[href*="/guida-programmi-tv-"]').each((i, link) => {
             let [, site_id] = $(link)
               .attr('href')
               .match(/guida-programmi-tv-(.*)\/$/) || [null, null]
-            let name = $(link).find('.pchannel').text().trim()
+            let name = $(link).find('img').attr('alt') || $(link).text()
+            name = name.trim()
 
-            channels.push({
-              lang: 'it',
-              site_id,
-              name
-            })
+            if (site_id && !channels.some(c => c.site_id === site_id)) {
+              channels.push({
+                lang: 'it',
+                site_id,
+                name
+              })
+            }
           })
         })
       })
