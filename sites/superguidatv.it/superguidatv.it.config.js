@@ -33,7 +33,8 @@ module.exports = {
         }
         prev.stop = start
       }
-      const stop = start.add(30, 'minute')
+      const mins = parseDuration($item)
+      const stop = start.add(mins || 30, 'minute') // the last program of the day has no next start: use the duration shown on the page
       programs.push({
         title: parseTitle($item),
         category: parseCategory($item),
@@ -88,23 +89,17 @@ module.exports = {
 }
 
 function parseStart($item, date) {
-  const hours = $item('.sgtvchannelplan_hoursCell')
-    .clone()
-    .children('.sgtvOnairSpan')
-    .remove()
-    .end()
-    .text()
-    .trim()
+  const hours = $item('p.sgtv-w-20').first().text().trim()
 
   return dayjs.tz(`${date.format('YYYY-MM-DD')} ${hours}`, 'YYYY-MM-DD HH:mm', 'Europe/Rome').utc()
 }
 
 function parseTitle($item) {
-  return $item('.sgtvchannelplan_spanInfoNextSteps').text().trim()
+  return $item('p').eq(1).text().trim()
 }
 
 function parseCategory($item) {
-  const eventType = $item('.sgtvchannelplan_spanEventType').text().trim()
+  const eventType = $item('p').eq(2).text().trim()
   const [, category] = eventType.match(/(^[^(]+)/) || [null, '']
 
   return category.trim()
@@ -113,7 +108,14 @@ function parseCategory($item) {
 function parseItems(content) {
   const $ = cheerio.load(content)
 
-  return $('.sgtvchannelplan_divContainer > .sgtvchannelplan_divTableRow')
-    .has('#containerInfoEvent')
+  return $('p.sgtv-w-20')
+    .filter((i, el) => /^\d{2}:\d{2}$/.test($(el).text().trim()))
+    .map((i, el) => $.html($(el).parent().parent()))
     .toArray()
+}
+
+function parseDuration($item) {
+  const m = $item('p').eq(2).text().match(/\((\d+)'\)/)
+
+  return m ? parseInt(m[1]) : 0
 }
