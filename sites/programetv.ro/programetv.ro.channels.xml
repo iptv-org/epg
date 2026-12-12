@@ -21,7 +21,7 @@
   <channel site="programetv.ro" site_id="antena-1" lang="ro" xmltv_id="Antena1.ro@SD">Antena 1</channel>
   <channel site="programetv.ro" site_id="antena-1-hd" lang="ro" xmltv_id="">Antena 1 HD</channel>
   <channel site="programetv.ro" site_id="antena-3-cnn" lang="ro" xmltv_id="">Antena 3 CNN</channel>
-  <channel site="programetv.ro" site_id="antena-3-cnn-hd" lang="ro" xmltv_id="">Antena 3 CNN HD</channel>
+  <channel site="programetv.ro" site_id="antena-3-cnn-hd" lang="ro" xmltv_id="Antena3CNN.ro@HD">Antena 3 CNN HD</channel>
   <channel site="programetv.ro" site_id="antena-international" lang="ro" xmltv_id="AntenaInternational.ro@SD">Antena International</channel>
   <channel site="programetv.ro" site_id="antena-international-hd" lang="ro" xmltv_id="">Antena International HD</channel>
   <channel site="programetv.ro" site_id="antena-stars" lang="ro" xmltv_id="AntenaStars.ro@SD">Antena Stars</channel>
@@ -55,7 +55,7 @@
   <channel site="programetv.ro" site_id="cartoon-network" lang="ro" xmltv_id="CartoonNetworkCEE.uk@Romania">Cartoon Network</channel>
   <channel site="programetv.ro" site_id="cbs-reality" lang="ro" xmltv_id="CBSRealityEMEA.uk@SD">CBS Reality</channel>
   <channel site="programetv.ro" site_id="cgtn" lang="ro" xmltv_id="CGTN.cn@SD">CGTN</channel>
-  <channel site="programetv.ro" site_id="cinemaraton" lang="ro" xmltv_id="">Cinemaraton</channel>
+  <channel site="programetv.ro" site_id="cinemaraton" lang="ro" xmltv_id="CineMaraton.ro@SD">Cinemaraton</channel>
   <channel site="programetv.ro" site_id="cinemax" lang="ro" xmltv_id="CinemaxCentralEurope.hu@HD">CineMAX</channel>
   <channel site="programetv.ro" site_id="cinemax-2" lang="ro" xmltv_id="Cinemax2CentralEurope.hu@HD">Cinemax 2</channel>
   <channel site="programetv.ro" site_id="cinemax-2-hd" lang="ro" xmltv_id="">Cinemax 2 HD</channel>
@@ -70,7 +70,7 @@
   <channel site="programetv.ro" site_id="crime-investigation" lang="ro" xmltv_id="CrimePlusInvestigation.uk@SD">Crime + Investigation</channel>
   <channel site="programetv.ro" site_id="davinci-learning" lang="ro" xmltv_id="DaVinci.de@SD">DaVinci Learning</channel>
   <channel site="programetv.ro" site_id="deutsche-welle" lang="ro" xmltv_id="DW.de@English">Deutsche Welle</channel>
-  <channel site="programetv.ro" site_id="digi-4k" lang="ro" xmltv_id="">Digi 4K</channel>
+  <channel site="programetv.ro" site_id="digi-4k" lang="ro" xmltv_id="Digi4K.ro@UHD">Digi 4K</channel>
   <channel site="programetv.ro" site_id="digi-24" lang="ro" xmltv_id="Digi24.ro@SD">Digi 24</channel>
   <channel site="programetv.ro" site_id="digi-24-hd" lang="ro" xmltv_id="">Digi 24 HD</channel>
   <channel site="programetv.ro" site_id="digi-animal-world" lang="ro" xmltv_id="DigiAnimalWorld.ro@SD">Digi Animal World</channel>
@@ -96,7 +96,7 @@
   <channel site="programetv.ro" site_id="diva" lang="ro" xmltv_id="Diva.ro@SD">Diva</channel>
   <channel site="programetv.ro" site_id="docu-box-hd" lang="ro" xmltv_id="DocuBox.nl@SD">DocuBox HD</channel>
   <channel site="programetv.ro" site_id="dorcel-tv" lang="en" xmltv_id="DorcelTV.nl@SD">Dorcel TV</channel>
-  <channel site="programetv.ro" site_id="duck-tv" lang="ro" xmltv_id="ducktv.sk@SD">Duck TV</channel>
+  <channel site="programetv.ro" site_id="duck-tv" lang="ro" xmltv_id="DuckTV.ro@SD">Duck TV</channel>
   <channel site="programetv.ro" site_id="duck-tv-hd" lang="ro" xmltv_id="">Duck TV HD</channel>
   <channel site="programetv.ro" site_id="duna" lang="ro" xmltv_id="Duna.hu@SD">Duna</channel>
   <channel site="programetv.ro" site_id="duna-world-hd" lang="ro" xmltv_id="DunaWorld.hu@SD">Duna World HD</channel>
@@ -110,6 +110,7 @@
   <channel site="programetv.ro" site_id="eroxxx-hd" lang="en" xmltv_id="EroXXX.nl@HD">Eroxxx HD</channel>
   <channel site="programetv.ro" site_id="etno-tv" lang="ro" xmltv_id="EtnoTV.ro@SD">Etno TV</channel>
   <channel site="programetv.ro" site_id="euronews" lang="en" xmltv_id="EuronewsEnglish.fr@SD">Euronews</channel>
+  <channel site="programetv.ro" site_id="euronews-romania" lang="ro" xmltv_id="EuronewsRomania.ro@SD">Euronews Romania</channel>
   <channel site="programetv.ro" site_id="eurosport-1" lang="ro" xmltv_id="Eurosport1.fr@Romania">Eurosport 1</channel>
   <channel site="programetv.ro" site_id="eurosport-1-hd" lang="ro" xmltv_id="">Eurosport 1 HD</channel>
   <channel site="programetv.ro" site_id="eurosport-2" lang="ro" xmltv_id="Eurosport2.fr@Romania">Eurosport 2</channel>
