@@ -53,7 +53,7 @@ it('can decode windows-1252 response', () => {
       '<tv><programme start="20260504000239 -0300" stop="20260504001406 -0300" ' +
       'channel="nickonline.br"><title lang="pt">Calça Quadrada</title>' +
       '<sub-title lang="pt">No Fundo Do Poço</sub-title>' +
-      '<desc lang="pt">Bob Esponja - Calça Quadrada</desc>' +
+      '<desc lang="pt">Bob Esponja \x97 Calça Quadrada</desc>' +
       '<category lang="pt">Infantil</category></programme></tv>',
     'latin1'
   )
@@ -68,6 +68,6 @@ it('can decode windows-1252 response', () => {
   expect(results[0]).toMatchObject({
     title: 'Calça Quadrada',
     subTitle: 'No Fundo Do Poço',
-    description: 'Bob Esponja - Calça Quadrada'
+    description: 'Bob Esponja — Calça Quadrada'
   })
 })
