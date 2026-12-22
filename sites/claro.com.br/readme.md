@@ -14,6 +14,14 @@ npm run grab --- --sites=claro.com.br
 npm run channels:parse --- --config=./sites/claro.com.br/claro.com.br.config.js --output=./sites/claro.com.br/claro.com.br.channels.xml
 ```
 
+Claro's lineup differs per city (local network affiliates such as EPTV Campinas exist only in their city). `site_id` is `<id_cidade>_<id_canal>`; the default list is city 1. To list another city's channels (e.g. Campinas, `id_cidade` 11), pass `--set=city:<id_cidade>`:
+
+```sh
+npm run channels:parse --- --config=./sites/claro.com.br/claro.com.br.config.js --output=./sites/claro.com.br/claro.com.br_campinas.channels.xml --set=city:11
+```
+
+City ids: `https://programacao.claro.com.br/gatekeeper/cidade/select?q=nome_novo:campinas*&wt=json`
+
 ### Test
 
 ```sh

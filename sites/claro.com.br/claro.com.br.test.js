@@ -16,6 +16,12 @@ it('can generate valid url', () => {
   )
 })
 
+it('uses the city in site_id', () => {
+  expect(url({ channel: { site_id: '11_1868' }, date })).toBe(
+    'https://programacao.claro.com.br/gatekeeper/exibicao/select?q=id_revel:(11_1868)+AND+id_cidade:11&wt=json&rows=100000&start=0&sort=id_canal+asc,dh_inicio+asc&fl=dh_fim+dh_inicio+st_titulo+titulo+id_programa+id_canal+id_cidade&fq=dh_inicio:[2025-8-13T00:00:00Z+TO+2025-8-13T23:59:00Z]'
+  )
+})
+
 it('can parse response', () => {
   const content = fs.readFileSync(path.resolve(__dirname, '__data__/content.json'))
   let results = parser({ content })

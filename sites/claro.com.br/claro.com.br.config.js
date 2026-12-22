@@ -9,9 +9,13 @@ dayjs.extend(customParseFormat)
 module.exports = {
   site: 'claro.com.br',
   url({ channel, date }) {
+    // site_id is "<id_cidade>_<id_canal>" (the API's id_revel): Claro lineups differ per city,
+    // e.g. 11_1868 is EPTV Campinas, which only exists in city 11
+    const city = String(channel.site_id).split('_')[0]
+
     return `https://programacao.claro.com.br/gatekeeper/exibicao/select?q=id_revel:(${
       channel.site_id
-    })+AND+id_cidade:1&wt=json&rows=100000&start=0&sort=id_canal+asc,dh_inicio+asc&fl=dh_fim+dh_inicio+st_titulo+titulo+id_programa+id_canal+id_cidade&fq=dh_inicio:[${date.format(
+    })+AND+id_cidade:${city}&wt=json&rows=100000&start=0&sort=id_canal+asc,dh_inicio+asc&fl=dh_fim+dh_inicio+st_titulo+titulo+id_programa+id_canal+id_cidade&fq=dh_inicio:[${date.format(
       'YYYY-M-D[T]HH:mm:ss[Z]'
     )}+TO+${date.add(1, 'd').subtract(1, 'm').format('YYYY-M-D[T]HH:mm:ss[Z]')}]`
   },
@@ -26,10 +30,10 @@ module.exports = {
       }
     })
   },
-  async channels() {
+  async channels({ city = 1 } = {}) {
     const data = await axios
       .get(
-        'https://programacao.claro.com.br/gatekeeper/canal/select?q=id_cidade:1&rows=300&wt=json&sort=cn_canal+asc&fl=id_canal+st_canal+cn_canal+nome+url_imagem+id_cidade&fq=nome:*&fq=id_categoria:*'
+        `https://programacao.claro.com.br/gatekeeper/canal/select?q=id_cidade:${city}&rows=300&wt=json&sort=cn_canal+asc&fl=id_canal+st_canal+cn_canal+nome+url_imagem+id_cidade&fq=nome:*&fq=id_categoria:*`
       )
       .then(r => r.data)
       .catch(console.error)
