@@ -1,6 +1,6 @@
 # x1co.com.br
 
-https://x1co.com.br/epg/epg.xml
+https://epg.x1co.com.br/epg.xml
 
 ### Download the guide
 
