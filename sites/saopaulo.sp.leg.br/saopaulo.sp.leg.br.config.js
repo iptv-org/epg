@@ -14,6 +14,10 @@ module.exports = {
   site: 'saopaulo.sp.leg.br',
   days: 2,
   url: 'https://www.saopaulo.sp.leg.br/redecamara/programas/',
+  request: {
+    // the site answers 403 to any User-Agent containing "EPGGrabber" (robots.txt allows the page)
+    headers: { 'User-Agent': 'iptv-org-epg (+https://github.com/iptv-org/epg)' }
+  },
   parser({ content, date }) {
     const day = dayjs.tz(date.format('YYYY-MM-DD'), 'YYYY-MM-DD', TZ)
     // the page publishes one grid per day of the week: panel 1 is Monday, panel 7 is Sunday
