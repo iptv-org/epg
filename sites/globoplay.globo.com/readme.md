@@ -2,7 +2,7 @@
 
 https://globoplay.globo.com/programacao/ _[Geo-blocked]_
 
-The channels are only listed for requests coming from Brazil.
+The API only answers requests coming from a Brazilian IP address. From anywhere else it still returns HTTP 200, but with an empty schedule (`0 programs`) and an empty channel list, so run the grabber in Brazil or through a proxy that exits there.
 
 ### TV Globo affiliates
 
