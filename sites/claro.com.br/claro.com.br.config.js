@@ -1,8 +1,10 @@
 const dayjs = require('dayjs')
+const utc = require('dayjs/plugin/utc')
 const timezone = require('dayjs/plugin/timezone')
 const customParseFormat = require('dayjs/plugin/customParseFormat')
 const axios = require('axios')
 
+dayjs.extend(utc)
 dayjs.extend(timezone)
 dayjs.extend(customParseFormat)
 
@@ -12,12 +14,17 @@ module.exports = {
     // site_id is "<id_cidade>_<id_canal>" (the API's id_revel): Claro lineups differ per city,
     // e.g. 11_1868 is EPTV Campinas, which only exists in city 11
     const city = String(channel.site_id).split('_')[0]
+    // dh_inicio is Brazilian time (America/Sao_Paulo) although it ends in "Z", so the requested
+    // UTC day is asked for in that time: 2025-08-13 is 2025-8-12T21:00 to 2025-8-13T20:59.
+    // Asking with the UTC clock returned 03:00 to 03:00 UTC and left the first three hours of
+    // the first day (the Brazilian evening) without programmes.
+    const from = dayjs.utc(date.valueOf()).tz('America/Sao_Paulo')
 
     return `https://programacao.claro.com.br/gatekeeper/exibicao/select?q=id_revel:(${
       channel.site_id
-    })+AND+id_cidade:${city}&wt=json&rows=100000&start=0&sort=id_canal+asc,dh_inicio+asc&fl=dh_fim+dh_inicio+st_titulo+titulo+id_programa+id_canal+id_cidade&fq=dh_inicio:[${date.format(
+    })+AND+id_cidade:${city}&wt=json&rows=100000&start=0&sort=id_canal+asc,dh_inicio+asc&fl=dh_fim+dh_inicio+st_titulo+titulo+id_programa+id_canal+id_cidade&fq=dh_inicio:[${from.format(
       'YYYY-M-D[T]HH:mm:ss[Z]'
-    )}+TO+${date.add(1, 'd').subtract(1, 'm').format('YYYY-M-D[T]HH:mm:ss[Z]')}]`
+    )}+TO+${from.add(1, 'd').subtract(1, 'm').format('YYYY-M-D[T]HH:mm:ss[Z]')}]`
   },
   parser({ content }) {
     const items = parseItems(content)
