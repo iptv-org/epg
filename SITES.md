@@ -75,6 +75,7 @@
     <tr><td><a href="sites/gatotv.com">gatotv.com</a></td><td align="right">1925</td><td align="center">🟢</td><td></td></tr>
     <tr><td><a href="sites/getafteritmedia.com">getafteritmedia.com</a></td><td align="right">5</td><td align="center">🟢</td><td></td></tr>
     <tr><td><a href="sites/gigatv.3bbtv.co.th">gigatv.3bbtv.co.th</a></td><td align="right">79</td><td align="center">🟢</td><td></td></tr>
+    <tr><td><a href="sites/globoplay.globo.com">globoplay.globo.com</a></td><td align="right">34</td><td align="center">🟢</td><td></td></tr>
     <tr><td><a href="sites/go3.ee">go3.ee</a></td><td align="right">147</td><td align="center">🟢</td><td></td></tr>
     <tr><td><a href="sites/guiadetv.com">guiadetv.com</a></td><td align="right">124</td><td align="center">🟢</td><td></td></tr>
     <tr><td><a href="sites/guida.tv">guida.tv</a></td><td align="right">88</td><td align="center">🟢</td><td></td></tr>
@@ -159,6 +160,7 @@
     <tr><td><a href="sites/ruv.is">ruv.is</a></td><td align="right">2</td><td align="center">🟢</td><td></td></tr>
     <tr><td><a href="sites/s.mxtv.jp">s.mxtv.jp</a></td><td align="right">2</td><td align="center">🟢</td><td></td></tr>
     <tr><td><a href="sites/sat.tv">sat.tv</a></td><td align="right">28270</td><td align="center">🟢</td><td></td></tr>
+    <tr><td><a href="sites/sctv.com.vn">sctv.com.vn</a></td><td align="right">37</td><td align="center">🟢</td><td></td></tr>
     <tr><td><a href="sites/shahid.mbc.net">shahid.mbc.net</a></td><td align="right">71</td><td align="center">🟢</td><td></td></tr>
     <tr><td><a href="sites/siba.com.co">siba.com.co</a></td><td align="right">244</td><td align="center">🟢</td><td></td></tr>
     <tr><td><a href="sites/singtel.com">singtel.com</a></td><td align="right">137</td><td align="center">🟢</td><td></td></tr>
@@ -246,12 +248,13 @@
     <tr><td><a href="sites/web.magentatv.de">web.magentatv.de</a></td><td align="right">337</td><td align="center">🟢</td><td></td></tr>
     <tr><td><a href="sites/webtv.delta.nl">webtv.delta.nl</a></td><td align="right">247</td><td align="center">🟢</td><td></td></tr>
     <tr><td><a href="sites/webtv.sk">webtv.sk</a></td><td align="right">186</td><td align="center">🟢</td><td></td></tr>
+    <tr><td><a href="sites/whattowatch.com">whattowatch.com</a></td><td align="right">457</td><td align="center">🟢</td><td></td></tr>
     <tr><td><a href="sites/winplay.co">winplay.co</a></td><td align="right">3</td><td align="center">🟢</td><td></td></tr>
     <tr><td><a href="sites/worldfishingnetwork.com">worldfishingnetwork.com</a></td><td align="right">1</td><td align="center">🟢</td><td></td></tr>
     <tr><td><a href="sites/www.magenta.tv">www.magenta.tv</a></td><td align="right">404</td><td align="center">🟢</td><td></td></tr>
     <tr><td><a href="sites/www.tv-tokyo.co.jp">www.tv-tokyo.co.jp</a></td><td align="right">2</td><td align="center">🟢</td><td></td></tr>
     <tr><td><a href="sites/www3.nhk.or.jp">www3.nhk.or.jp</a></td><td align="right">1</td><td align="center">🟢</td><td></td></tr>
-    <tr><td><a href="sites/x1co.com.br">x1co.com.br</a></td><td align="right">1</td><td align="center">🟢</td><td>https://github.com/iptv-org/epg/issues/3342</td></tr>
+    <tr><td><a href="sites/x1co.com.br">x1co.com.br</a></td><td align="right">1</td><td align="center">🟢</td><td></td></tr>
     <tr><td><a href="sites/xem.kplus.vn">xem.kplus.vn</a></td><td align="right">77</td><td align="center">🟢</td><td></td></tr>
     <tr><td><a href="sites/xumo.tv">xumo.tv</a></td><td align="right">415</td><td align="center">🟢</td><td></td></tr>
     <tr><td><a href="sites/yes.co.il">yes.co.il</a></td><td align="right">174</td><td align="center">🟢</td><td></td></tr>
