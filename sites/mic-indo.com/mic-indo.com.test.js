@@ -32,6 +32,10 @@ it('can parse response', () => {
     start: dayjs.tz('2026-09-26T00:30:01', 'Asia/Jakarta'),
     stop: dayjs.tz('2026-09-26T01:30:00', 'Asia/Jakarta')
   })
+  expect(results[13]).toMatchObject({
+    start: dayjs.tz('2026-09-26T22:00:01', 'Asia/Jakarta'),
+    stop: dayjs.tz('2026-09-27T00:00:00', 'Asia/Jakarta')
+  })
 })
 
 it('can handle empty guide', () => {

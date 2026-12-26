@@ -57,12 +57,15 @@ const exported = {
         const $element = $(element) // Wrap element with Cheerio
         $element.find('.p-program__item').each((itemIndex, itemElement) => {
           const $itemElement = $(itemElement) // Wrap itemElement with Cheerio
-          const [start, stop] = $itemElement
+          let [start, stop] = $itemElement
             .find('.p-program__range')
             .first()
             .text()
             .split('〜')
             .map(parseTime)
+          if (stop && stop.isBefore(start)) {
+            stop = stop.add(24, 'h')
+          }
           const title = $itemElement.find('.p-program__name').first().text()
           const image = $itemElement.find('.js-program_thumbnail').first().attr('data-lazysrc')
           programs.push({
