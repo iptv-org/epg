@@ -33,9 +33,14 @@ it('can parse response', () => {
   title: 'Лице в лице'
  })
 
- expect(results[45]).toMatchObject({
+ expect(results[22]).toMatchObject({
   start: '2025-07-01T02:00:00.000Z',
-  stop: '2025-07-01T02:30:00.000Z',
+  stop: '2025-07-01T03:15:00.000Z'
+ })
+
+ expect(results[45]).toMatchObject({
+  start: '2025-07-02T02:00:00.000Z',
+  stop: '2025-07-02T02:30:00.000Z',
   title: 'Убийства в Рая , сезон 1 , епизод 7'
  })
 })

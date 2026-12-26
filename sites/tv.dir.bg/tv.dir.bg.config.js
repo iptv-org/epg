@@ -115,15 +115,17 @@ module.exports = {
   parser({ content, date }) {
     const programs = []
     const items = parseItems(content)
+    let day = date
 
     items.forEach(item => {
       const prev = programs[programs.length - 1]
       const $item = cheerio.load(item)
-      let start = parseStart($item, date)
+      let start = parseStart($item, day)
       
       if (prev) {
         if (start.isBefore(prev.start)) {
-          start = start.add(1, 'd')
+          day = day.add(1, 'd')
+          start = parseStart($item, day)
         }
         prev.stop = start
       }

@@ -56,6 +56,18 @@ it('can parse response', () => {
   ])
 })
 
+it('can parse a program that ends after midnight', () => {
+  const content = JSON.stringify({
+    LichPhatSong: {
+      EventList: [{ StartTime: '23:50:00', EndTime: '00:45:00', Name: 'PRIVATE EYES 2' }]
+    }
+  })
+  const [program] = parser({ content, date: dayjs.utc('2026-12-18') })
+
+  expect(program.start.toJSON()).toBe('2026-12-18T16:50:00.000Z')
+  expect(program.stop.toJSON()).toBe('2026-12-18T17:45:00.000Z')
+})
+
 it('can handle empty guide', () => {
   expect(parser({ content: '', date: dayjs.utc() })).toEqual([])
 })

@@ -18,12 +18,17 @@ module.exports = {
     const items = parseItems(content, date)
     items.forEach(item => {
       if (!item.show) return
+      const start = parseStart(item, date)
+      let stop = parseStop(item, date)
+      if (start && stop && stop.isBefore(start)) {
+        stop = parseStop(item, date.add(1, 'd'))
+      }
       programs.push({
         title: item.show.title,
         description: item.show.body,
         image: parseImage(item),
-        start: parseStart(item, date),
-        stop: parseStop(item, date)
+        start,
+        stop
       })
     })
 

@@ -29,13 +29,18 @@ module.exports = {
     const items = parseItems(content, channel)
     for (let item of items) {
       const $item = cheerio.load(item)
+      const start = parseStart($item, date)
+      let stop = parseStop($item, date)
+      if (start && stop && stop.isBefore(start)) {
+        stop = parseStop($item, date.add(1, 'd'))
+      }
       programs.push({
         title: parseTitle($item),
         sub_title: parseSubTitle($item),
         categories: parseCategories($item),
         image: parseImage($item),
-        start: parseStart($item, date),
-        stop: parseStop($item, date)
+        start,
+        stop
       })
     }
 
