@@ -37,9 +37,9 @@
   <channel site="tvtv.us" site_id="10212" lang="en" xmltv_id="Fox.us@East">Fox East</channel>
   <channel site="tvtv.us" site_id="10222" lang="en" xmltv_id="Galavision.us@East">Galavisión Este</channel>
   <channel site="tvtv.us" site_id="10240" lang="en" xmltv_id="HBO.us@East">HBO East</channel>
-  <channel site="tvtv.us" site_id="10241" lang="en" xmltv_id="HBO2.us@East">HBO2 East</channel>
-  <channel site="tvtv.us" site_id="10242" lang="en" xmltv_id="HBO2.us@West">HBO2 West</channel>
-  <channel site="tvtv.us" site_id="10243" lang="en" xmltv_id="HBOSignature.us@East">HBO Signature East</channel>
+  <channel site="tvtv.us" site_id="10241" lang="en" xmltv_id="HBOHits.us@East">HBO Hits East</channel>
+  <channel site="tvtv.us" site_id="10242" lang="en" xmltv_id="HBOHits.us@West">HBO Hits West</channel>
+  <channel site="tvtv.us" site_id="10243" lang="en" xmltv_id="HBODrama.us@East">HBO Drama East</channel>
   <channel site="tvtv.us" site_id="10244" lang="en" xmltv_id="HBO.us@West">HBO West</channel>
   <channel site="tvtv.us" site_id="10246" lang="en" xmltv_id="ATNZoom.ca@SD">ATN Zoom</channel>
   <channel site="tvtv.us" site_id="10269" lang="en" xmltv_id="HSN.us@East">HSN</channel>
@@ -196,7 +196,7 @@
   <channel site="tvtv.us" site_id="16458" lang="en" xmltv_id="WNXYLD3.us@SD">CGTN Español (WNXY-LD3) New York, NY</channel>
   <channel site="tvtv.us" site_id="16484" lang="en" xmltv_id="BETGospel.us@SD">BET Gospel</channel>
   <channel site="tvtv.us" site_id="16575" lang="en" xmltv_id="Flix.us@West">Flix West</channel>
-  <channel site="tvtv.us" site_id="16576" lang="en" xmltv_id="HBOSignature.us@West">HBO Signature West</channel>
+  <channel site="tvtv.us" site_id="16576" lang="en" xmltv_id="HBODrama.us@West">HBO Drama West</channel>
   <channel site="tvtv.us" site_id="16584" lang="en" xmltv_id="ShowtimeShowcase.us@West">Showtime Showcase West</channel>
   <channel site="tvtv.us" site_id="16585" lang="en" xmltv_id="HBOFamily.us@East">HBO Family East</channel>
   <channel site="tvtv.us" site_id="16604" lang="en" xmltv_id="JewelryTV.us@SD">Jewelry TV</channel>
@@ -205,7 +205,7 @@
   <channel site="tvtv.us" site_id="16617" lang="en" xmltv_id="DestinationAmerica.us@SD">Destination America</channel>
   <channel site="tvtv.us" site_id="16618" lang="en" xmltv_id="DiscoveryFamily.us@SD">Discovery Family</channel>
   <channel site="tvtv.us" site_id="16619" lang="en" xmltv_id="">HBO Family West</channel>
-  <channel site="tvtv.us" site_id="16620" lang="en" xmltv_id="MoreMax.us@West">MoreMax West</channel>
+  <channel site="tvtv.us" site_id="16620" lang="en" xmltv_id="CinemaxHits.us@West">Cinemax Hits West</channel>
   <channel site="tvtv.us" site_id="16689" lang="en" xmltv_id="WCBSTV21.us@HD">CBS (WCBS-DT1) New York, NY</channel>
   <channel site="tvtv.us" site_id="16715" lang="en" xmltv_id="Pop.us@East">Pop East</channel>
   <channel site="tvtv.us" site_id="16718" lang="en" xmltv_id="KTVPLD233.us@SD">Shop LC (KTVP-LD3) Phoenix, AZ</channel>
@@ -283,10 +283,10 @@
   <channel site="tvtv.us" site_id="18350" lang="en" xmltv_id="Galavision.us@West">Galavisión Oeste</channel>
   <channel site="tvtv.us" site_id="18429" lang="en" xmltv_id="HBOComedy.us@East">HBO Comedy East</channel>
   <channel site="tvtv.us" site_id="18430" lang="en" xmltv_id="HBOComedy.us@West">HBO Comedy West</channel>
-  <channel site="tvtv.us" site_id="18431" lang="en" xmltv_id="HBOZone.us@East">HBO Zone East</channel>
-  <channel site="tvtv.us" site_id="18432" lang="en" xmltv_id="HBOZone.us@West">HBO Zone West</channel>
-  <channel site="tvtv.us" site_id="18433" lang="en" xmltv_id="ActionMax.us@East">ActionMax East</channel>
-  <channel site="tvtv.us" site_id="18434" lang="en" xmltv_id="ActionMax.us@West">ActionMax West</channel>
+  <channel site="tvtv.us" site_id="18431" lang="en" xmltv_id="HBOMovies.us@East">HBO Movies East</channel>
+  <channel site="tvtv.us" site_id="18432" lang="en" xmltv_id="HBOMovies.us@West">HBO Movies West</channel>
+  <channel site="tvtv.us" site_id="18433" lang="en" xmltv_id="CinemaxAction.us@East">Cinemax Action East</channel>
+  <channel site="tvtv.us" site_id="18434" lang="en" xmltv_id="CinemaxAction.us@West">Cinemax Action West</channel>
   <channel site="tvtv.us" site_id="18435" lang="en" xmltv_id="ThrillerMax.us@East">ThrillerMax East</channel>
   <channel site="tvtv.us" site_id="18436" lang="en" xmltv_id="ThrillerMax.us@West">ThrillerMax West</channel>
   <channel site="tvtv.us" site_id="18480" lang="en" xmltv_id="LifetimeMovies.us@East">LMN East</channel>
@@ -529,7 +529,7 @@
   <channel site="tvtv.us" site_id="25526" lang="en" xmltv_id="WISHTV82.us@SD">GetTV (WISH-DT2) Indianapolis, IN</channel>
   <channel site="tvtv.us" site_id="25527" lang="en" xmltv_id="WISHTV83.us@SD">Twist (WISH-DT3) Indianapolis, IN</channel>
   <channel site="tvtv.us" site_id="25595" lang="en" xmltv_id="ESPNDeportes.us@SD">ESPN Deportes</channel>
-  <channel site="tvtv.us" site_id="25620" lang="en" xmltv_id="5StarMax.us@East">5 StarMax East</channel>
+  <channel site="tvtv.us" site_id="25620" lang="en" xmltv_id="CinemaxClassics.us@East">Cinemax Classics East</channel>
   <channel site="tvtv.us" site_id="25621" lang="en" xmltv_id="MovieMax.us@East">MovieMax East</channel>
   <channel site="tvtv.us" site_id="25622" lang="en" xmltv_id="OuterMax.us@East">OuterMax East</channel>
   <channel site="tvtv.us" site_id="26028" lang="en" xmltv_id="ATTSportsNetPittsburgh.us@SD">AT&amp;T SportsNet Pittsburgh</channel>
