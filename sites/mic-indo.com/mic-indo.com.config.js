@@ -16,11 +16,16 @@ module.exports = {
       const json = JSON.parse(context.content)
       const jsonData = json.data
       jsonData.forEach(programItem => {
+        const start = dayjs.tz(programItem.date + 'T' + programItem.start_time, 'Asia/Jakarta')
+        let stop = dayjs.tz(programItem.date + 'T' + programItem.end_time, 'Asia/Jakarta')
+        if (stop.isBefore(start)) {
+          stop = stop.add(24, 'h')
+        }
         programs.push({
           title: programItem.program.program,
           description: programItem.program.program_desc,
-          start: dayjs.tz(programItem.date + 'T' + programItem.start_time, 'Asia/Jakarta'),
-          stop: dayjs.tz(programItem.date + 'T' + programItem.end_time, 'Asia/Jakarta')
+          start,
+          stop
         })
       })
       return programs

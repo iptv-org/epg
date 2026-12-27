@@ -37,6 +37,25 @@ it('can parse response', () => {
   ])
 })
 
+it('can parse a program that ends after midnight', () => {
+  const content = JSON.stringify([
+    { startHour: '23:00', endHour: '01:00', day: 6, show: { title: 'Special Edition' } }
+  ])
+  const result = parser({ content, date }).map(p => {
+    p.start = p.start.toJSON()
+    p.stop = p.stop.toJSON()
+    return p
+  })
+
+  expect(result).toMatchObject([
+    {
+      start: '2022-03-06T21:00:00.000Z',
+      stop: '2022-03-06T23:00:00.000Z',
+      title: 'Special Edition'
+    }
+  ])
+})
+
 it('can handle empty guide', () => {
   const result = parser({
     content: '[]',

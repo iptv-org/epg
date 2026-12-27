@@ -20,20 +20,26 @@ module.exports = {
     const items = parseItems(buffer, date)
 
     return items.map(item => {
+      const start = dayjs.tz(
+        item.actual_datetime.broadcast_date + item.actual_datetime.start_time,
+        'YYYYMMDDHHmm',
+        'Asia/Tokyo'
+      )
+      let stop = dayjs.tz(
+        item.actual_datetime.broadcast_date + item.actual_datetime.end_time,
+        'YYYYMMDDHHmm',
+        'Asia/Tokyo'
+      )
+      if (stop.isBefore(start)) {
+        stop = stop.add(24, 'h')
+      }
+
       return {
         title: item.program_title,
         description: item.program_detail,
         actors: Array.isArray(item.performers) ? item.performers.map(p => p.performer) : [],
-        start: dayjs.tz(
-          item.actual_datetime.broadcast_date + item.actual_datetime.start_time,
-          'YYYYMMDDHHmm',
-          'Asia/Tokyo'
-        ),
-        stop: dayjs.tz(
-          item.actual_datetime.broadcast_date + item.actual_datetime.end_time,
-          'YYYYMMDDHHmm',
-          'Asia/Tokyo'
-        )
+        start,
+        stop
       }
     })
   },

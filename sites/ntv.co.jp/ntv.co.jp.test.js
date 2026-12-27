@@ -38,6 +38,10 @@ it('can parse response', () => {
     start: '2026-08-02T16:50:00.000Z',
     stop: '2026-08-02T17:10:00.000Z'
   })
+  expect(results[21]).toMatchObject({
+    start: '2026-08-03T14:59:00.000Z',
+    stop: '2026-08-03T15:54:00.000Z'
+  })
 })
 
 it('can handle empty guide', () => {

@@ -41,6 +41,19 @@ it('can parse response', async () => {
   ])
 })
 
+it('can parse a program that ends after midnight', () => {
+  const [program] = parser({
+    date,
+    channel,
+    content: `<table><tr id="js-pm"><td><div class="p-program__item">
+      <span class="p-program__range">23:30〜00:30</span><span class="p-program__name">映画</span>
+    </div></td></tr></table>`
+  })
+
+  expect(program.start.toJSON()).toBe('2024-08-01T14:30:00.000Z')
+  expect(program.stop.toJSON()).toBe('2024-08-01T15:30:00.000Z')
+})
+
 const empty = fs.readFileSync(path.resolve(__dirname, '__data__/empty.html'))
 
 it('can handle empty guide', async () => {

@@ -28,12 +28,20 @@ module.exports = {
     }
   },
   parser({ content, date }) {
-    return parseItems(content).map(item => ({
-      title: item.Name,
-      description: item.ExtendedDescriptor || item.ShortDescriptor,
-      start: parseTime(date, item.StartTime),
-      stop: parseTime(date, item.EndTime)
-    }))
+    return parseItems(content).map(item => {
+      const start = parseTime(date, item.StartTime)
+      let stop = parseTime(date, item.EndTime)
+      if (stop.isBefore(start)) {
+        stop = stop.add(24, 'h')
+      }
+
+      return {
+        title: item.Name,
+        description: item.ExtendedDescriptor || item.ShortDescriptor,
+        start,
+        stop
+      }
+    })
   },
   async channels() {
     const { data } = await axios.post(

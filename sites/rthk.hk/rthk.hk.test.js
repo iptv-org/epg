@@ -51,6 +51,10 @@ it('can parse response', () => {
     categories: ['戲劇'],
     image: 'https://www.rthk.hk/assets/images/rthk/dtt31/thegreataerospace/10239_1920_s.jpg'
   })
+  expect(results[47]).toMatchObject({
+    start: '2022-12-02T15:30:00.000Z',
+    stop: '2022-12-02T16:00:00.000Z'
+  })
 })
 
 it('can parse response in English', () => {
