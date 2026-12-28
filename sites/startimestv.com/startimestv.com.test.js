@@ -37,6 +37,16 @@ it('can parse response', () => {
     season: 1,
     episode: 37
   })
+  expect(result[3]).toMatchObject({
+    start: '2024-12-10T03:00:00.000Z',
+    stop: '2024-12-10T05:30:00.000Z',
+    title: 'Lakshya'
+  })
+  expect(result[21]).toMatchObject({
+    start: '2024-12-10T23:00:00.000Z',
+    stop: '2024-12-11T00:00:00.000Z',
+    title: '36 Reasons S1 E79'
+  })
 })
 
 it('can handle empty guide', () => {
