@@ -12,13 +12,19 @@ const channel = { site_id: '1_1682' }
 
 it('can generate valid url', () => {
   expect(url({ channel, date })).toBe(
-    'https://programacao.claro.com.br/gatekeeper/exibicao/select?q=id_revel:(1_1682)+AND+id_cidade:1&wt=json&rows=100000&start=0&sort=id_canal+asc,dh_inicio+asc&fl=dh_fim+dh_inicio+st_titulo+titulo+id_programa+id_canal+id_cidade&fq=dh_inicio:[2025-8-12T21:00:00Z+TO+2025-8-13T20:59:00Z]'
+    'https://programacao.claro.com.br/gatekeeper/exibicao/select?q=id_revel:(1_1682)+AND+id_cidade:1&rows=100000&wt=json&start=0&sort=id_cidade+asc,dh_inicio+asc&fl=dh_fim+dh_inicio+st_titulo+titulo+genero+id_programa+id_canal+id_cidade&fq=dh_fim:[2025-8-12T21:01:00Z+TO+2025-8-13T21:00:00Z]'
   )
 })
 
 it('uses the city in site_id', () => {
   expect(url({ channel: { site_id: '11_1868' }, date })).toBe(
-    'https://programacao.claro.com.br/gatekeeper/exibicao/select?q=id_revel:(11_1868)+AND+id_cidade:11&wt=json&rows=100000&start=0&sort=id_canal+asc,dh_inicio+asc&fl=dh_fim+dh_inicio+st_titulo+titulo+id_programa+id_canal+id_cidade&fq=dh_inicio:[2025-8-12T21:00:00Z+TO+2025-8-13T20:59:00Z]'
+    'https://programacao.claro.com.br/gatekeeper/exibicao/select?q=id_revel:(11_1868)+AND+id_cidade:11&rows=100000&wt=json&start=0&sort=id_cidade+asc,dh_inicio+asc&fl=dh_fim+dh_inicio+st_titulo+titulo+genero+id_programa+id_canal+id_cidade&fq=dh_fim:[2025-8-12T21:01:00Z+TO+2025-8-13T21:00:00Z]'
+  )
+})
+
+it('asks for any city when site_id has none', () => {
+  expect(url({ channel: { site_id: '1868' }, date })).toBe(
+    'https://programacao.claro.com.br/gatekeeper/exibicao/select?q=id_canal:1868&rows=1000&wt=json&start=0&sort=id_cidade+asc,dh_inicio+asc&fl=dh_fim+dh_inicio+st_titulo+titulo+genero+id_programa+id_canal+id_cidade&fq=dh_fim:[2025-8-12T21:01:00Z+TO+2025-8-13T21:00:00Z]'
   )
 })
 
@@ -42,6 +48,21 @@ it('can parse response', () => {
     title: 'Palavra Aberta',
     start: '2025-08-14T02:30:00.000Z',
     stop: '2025-08-14T03:00:00.000Z'
+  })
+})
+
+it('keeps the genre, and one city only', () => {
+  const programme = { dh_inicio: '2026-12-29T10:00Z', dh_fim: '2026-12-29T12:00Z' }
+  const docs = [
+    { ...programme, id_cidade: '11', titulo: 'Tá No Ar Campinas - Ao Vivo', genero: 'Variedades' },
+    { ...programme, id_cidade: '12', titulo: 'Tá No Ar Campinas - Ao Vivo', genero: 'Variedades' }
+  ]
+  const results = parser({ content: JSON.stringify({ response: { docs } }) })
+
+  expect(results.length).toBe(1)
+  expect(results[0]).toMatchObject({
+    title: 'Tá No Ar Campinas - Ao Vivo',
+    category: 'Variedades'
   })
 })
 

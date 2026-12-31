@@ -22,6 +22,8 @@ npm run channels:parse --- --config=./sites/claro.com.br/claro.com.br.config.js 
 
 City ids: `https://programacao.claro.com.br/gatekeeper/cidade/select?q=nome_novo:campinas*&wt=json`
 
+A channel can also be listed without a city, as `site_id="<id_canal>"`. The guide then comes from any one city that has the channel. Use this for channels with the same programmes everywhere, not for local affiliates.
+
 ### Test
 
 ```sh
