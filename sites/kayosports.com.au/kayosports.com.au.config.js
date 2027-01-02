@@ -62,6 +62,27 @@ module.exports = {
       const rating = clean(entry.TvRating)
       if (rating && rating !== 'NC') program.rating = { value: rating }
 
+      const poster = imageUrl(entry.Image)
+      const backdrop = imageUrl(entry.BackgroundImage)
+      const images = []
+
+      if (poster) {
+        program.icon = poster
+        images.push({ type: 'poster', orient: 'P', value: poster })
+      }
+      if (backdrop) {
+        images.push({ type: 'backdrop', orient: 'L', value: backdrop })
+      }
+      if (images.length) program.images = images
+
+      const tmsId = clean(entry.AdditionalMetadata?.tmsId)
+      if (/^(EP|SH|MV|SP)\d{12}$/.test(tmsId)) {
+        program.episodeNum = {
+          system: 'dd_progid',
+          value: tmsId.replace(/(\d{4})$/, '.$1')
+        }
+      }
+
       const key = `${start}:${stop}`
       if (!programs.has(key)) programs.set(key, program)
     }
@@ -81,11 +102,18 @@ module.exports = {
       .map(tile => ({
         lang: 'en',
         name: clean(tile.Title),
-        site_id: tile.AssetId
+        site_id: tile.AssetId,
+        logo: imageUrl(tile.LogoImage)
       }))
   }
 }
 
 function clean(value) {
   return typeof value === 'string' ? value.trim() : ''
+}
+
+function imageUrl(image, quality = 100, width = 0, height = 0) {
+  if (!image?.Id || !image.ImageMimeType) return null
+
+  return `https://image.discovery.indazn.com/jp/v3/linear-channel/none/${image.Id}/contain/center/center/none/${quality}/${width}/${height}/${image.ImageMimeType}/image?brand=kayo`
 }
