@@ -66,13 +66,16 @@ module.exports = {
       const backdrop = imageUrl(entry.BackgroundImage)
       const images = []
 
+      if (backdrop || poster) program.icon = backdrop || poster
+
       if (poster) {
-        program.icon = poster
         images.push({ type: 'poster', orient: 'P', value: poster })
       }
+
       if (backdrop) {
         images.push({ type: 'backdrop', orient: 'L', value: backdrop })
       }
+      
       if (images.length) program.images = images
 
       const tmsId = clean(entry.AdditionalMetadata?.tmsId)

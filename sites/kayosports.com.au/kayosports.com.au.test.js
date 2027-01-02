@@ -110,7 +110,7 @@ describe('captured schedules', () => {
 
       const poster = expectedImage(entry.Image)
       const backdrop = expectedImage(entry.BackgroundImage)
-      expect(programme.icon).toBe(poster || undefined)
+      expect(programme.icon).toBe(backdrop || poster || undefined)
       const artwork = [
         poster && { type: 'poster', orient: 'P', value: poster },
         backdrop && { type: 'backdrop', orient: 'L', value: backdrop }
